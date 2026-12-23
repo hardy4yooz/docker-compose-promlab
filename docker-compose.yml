@@ -10,7 +10,7 @@ volumes:
 services:
 
   prometheus:
-    image: prom/prometheus:v3.10.0
+    image: prom/prometheus:v3.17.0
     container_name: prometheus
     volumes:
       - ./prometheus:/etc/prometheus
@@ -31,7 +31,7 @@ services:
       org.label-schema.group: "monitoring"
 
   alertmanager:
-    image: prom/alertmanager:v0.31.1
+    image: prom/alertmanager:v0.35.1
     container_name: alertmanager
     volumes:
       - ./alertmanager:/etc/alertmanager
@@ -47,7 +47,7 @@ services:
       org.label-schema.group: "monitoring"
 
   nodeexporter:
-    image: prom/node-exporter:v1.10.2
+    image: prom/node-exporter:v1.13.1
     container_name: nodeexporter
     volumes:
       - /proc:/host/proc:ro
@@ -67,7 +67,7 @@ services:
       org.label-schema.group: "monitoring"
 
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.55.1
+    image: ghcr.io/google/cadvisor:v0.61.1
     container_name: cadvisor
     privileged: true
     devices:
@@ -87,7 +87,7 @@ services:
       org.label-schema.group: "monitoring"
 
   grafana:
-    image: grafana/grafana:12.4.0
+    image: grafana/grafana:13.4.1
     container_name: grafana
     volumes:
       - grafana_data:/var/lib/grafana
@@ -106,7 +106,7 @@ services:
       org.label-schema.group: "monitoring"
 
   pushgateway:
-    image: prom/pushgateway:v1.11.2
+    image: prom/pushgateway:v1.11.4
     container_name: pushgateway
     restart: unless-stopped
     expose:
@@ -131,7 +131,7 @@ services:
     labels:
       org.label-schema.group: "monitoring"
   caddy:
-    image: caddy:2.11.2
+    image: caddy:2.11.9
     container_name: caddy
     ports:
       - "3000:3000"
